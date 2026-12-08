@@ -118,21 +118,15 @@ button { font: inherit; }
 .home-status strong, .home-status small { display: block; }
 .home-status strong { font-size: 0.75rem; font-weight: 700; }
 .home-status small { margin-top: 0.15rem; color: var(--color-ink-soft); font-size: 0.6875rem; }
-.connect-button {
-  min-height: 2.85rem;
-  flex: 0 0 auto;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--control-rule);
-  border-radius: 0.9rem;
-  background: var(--control-surface);
+.public-demo-banner {
+  margin: -0.75rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--changed-rule);
+  border-radius: 0.8rem;
+  background: var(--changed-surface);
   color: var(--color-ink);
-  cursor: pointer;
   font-size: 0.75rem;
-  font-weight: 700;
-  white-space: nowrap;
 }
-.connect-button:hover:not(:disabled) { border-color: var(--color-blue-ink); }
-.connect-button:disabled { cursor: not-allowed; opacity: 0.62; }
 .connection-message {
   margin: -0.75rem 0 1rem;
   padding: 0.65rem 0.85rem;
@@ -330,9 +324,8 @@ button { font: inherit; }
   background: var(--color-accent);
   box-shadow: inset 0 0 0 1px #a77a15;
 }
-.status-dot--connected { background: var(--color-blue-ink); box-shadow: none; }
-.status-dot--connecting, .status-dot--syncing { background: var(--color-accent); }
-.status-dot--unsupported, .status-dot--disconnected { background: var(--color-ink-soft); box-shadow: none; }
+.status-dot--online { background: var(--color-blue-ink); box-shadow: none; }
+.status-dot--offline, .status-dot--unconfigured { background: var(--color-ink-soft); box-shadow: none; }
 
 .voice-panel {
   display: flex;

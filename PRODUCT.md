@@ -20,11 +20,11 @@ Interfaz web de una residencia inteligente para consultar y controlar luces, un 
 
 ## Positioning
 
-La residencia combina control desde una aplicación web con control por voz, usando Arduino para accionar componentes electrónicos. La conexión con el hardware y la voz se integrará más adelante.
+La residencia combina órdenes por voz en el módulo Elechouse y control remoto desde una aplicación web. Un puente en una computadora Windows comunica la web con el Arduino Uno por USB; Supabase recibe órdenes y sincroniza estados.
 
 ## Operating Context
 
-La residencia está organizada en vestíbulo, sala, comedor, cocina, baño y garaje. En esta etapa se desarrolla únicamente el frontend; los controles tendrán estados de demostración y no accionarán hardware.
+La residencia está organizada en vestíbulo, sala, comedor, cocina, baño y garaje. Cloudflare Pages sirve la web; Supabase presta la API y almacena órdenes y estados; una computadora Windows encendida, conectada a internet y al Arduino ejecuta el puente local.
 
 ## Capabilities and Constraints
 
@@ -32,8 +32,10 @@ La residencia está organizada en vestíbulo, sala, comedor, cocina, baño y gar
 - Sala: encender/apagar LED y abanico.
 - Comedor, cocina y baño: encender/apagar LED.
 - Garaje: abrir/cerrar portón y encender/apagar LED.
-- La interfaz debe contemplar controles manuales y dejar un punto de conexión para la futura función de voz.
-- El servidor, la integración con Arduino y el reconocimiento de voz quedan fuera de esta etapa.
+- El control remoto funciona mientras la computadora puente, el Arduino y la conexión a internet estén disponibles; si no, las órdenes nuevas se rechazan.
+- La demo no requiere inicio de sesión: quien pueda abrir la URL pública puede controlar todos los dispositivos. No está destinada a controlar un acceso físico real.
+- La voz sigue siendo reconocida localmente por Elechouse; la web recibe sus cambios a través del puente.
+- El estado del portón corresponde a la última orden reportada, no a una lectura de sensores.
 - La interfaz prioriza móviles y permite enfocar una habitación a la vez mediante un selector rápido.
 
 ## Evidence on Hand
@@ -44,7 +46,7 @@ La única información confirmada es el inventario de espacios y dispositivos de
 
 - Organizar los controles por habitación.
 - Mostrar de forma comprensible el estado actual de cada dispositivo.
-- Mantener la etapa de demostración distinguible de una conexión real.
+- Mostrar el estado del puente y del Arduino y distinguir la desconexión de un estado apagado.
 
 ## Brand Commitments
 

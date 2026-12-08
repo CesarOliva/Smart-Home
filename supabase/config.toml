@@ -1,0 +1,4 @@
+project_id = "residencia-inteligente"
+
+[functions.control]
+verify_jwt = false

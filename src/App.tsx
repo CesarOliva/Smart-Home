@@ -4,10 +4,10 @@ import { RoomSelector } from "./components/RoomSelector";
 import { VoicePanel } from "./components/VoicePanel";
 import { Icon } from "./components/Icon";
 import { rooms } from "./data/rooms";
-import { useArduinoSerial } from "./hooks/useArduinoSerial";
+import { useRemoteControl } from "./hooks/useRemoteControl";
 
 export default function App() {
-  const { connect, disconnect, message, pendingDevices, sendState, states, status } = useArduinoSerial();
+  const { message, pendingDevices, sendState, states, status } = useRemoteControl();
   const [selectedRoomId, setSelectedRoomId] = useState("vestibulo");
   const [theme, setTheme] = useState<"light" | "dark">(
     () => document.documentElement.dataset.theme === "dark" ? "dark" : "light",
@@ -60,8 +60,8 @@ export default function App() {
   }, [states]);
 
   const toggleDevice = (deviceId: string) => {
-    if (status !== "connected" || states[deviceId] === null) return;
-    sendState(deviceId, !states[deviceId]);
+    if (status !== "online" || states[deviceId] === null) return;
+    void sendState(deviceId, !states[deviceId]);
   };
 
   const selectedRoom = rooms.find((room) => room.id === selectedRoomId) ?? rooms[0];
@@ -89,27 +89,15 @@ export default function App() {
               <span aria-hidden="true" className={`status-dot status-dot--${status}`} />
               <span>
                 <strong>
-                  {status === "connected" ? "Arduino conectado" :
-                    status === "syncing" ? "Sincronizando Arduino" :
-                      status === "connecting" ? "Conectando Arduino" :
-                        status === "unsupported" ? "Web Serial no disponible" : "Arduino desconectado"}
+                  {status === "online" ? "Casa conectada" :
+                    status === "unconfigured" ? "Servicio sin configurar" : "Casa desconectada"}
                 </strong>
                 <small>
-                  {status === "connected" ? "USB - estado sincronizado" :
-                    status === "syncing" ? "Esperando estados del controlador" :
-                      status === "connecting" ? "Selecciona el puerto USB" :
-                        status === "unsupported" ? "Usa Chrome o Edge en HTTPS o localhost" : "Conecta el Arduino por USB"}
+                  {status === "online" ? "Puente y Arduino disponibles" :
+                    status === "unconfigured" ? "Falta configurar la API" : "Esperando puente y Arduino"}
                 </small>
               </span>
             </div>
-            <button
-              className="connect-button"
-              disabled={status === "unsupported" || status === "connecting" || status === "syncing"}
-              onClick={status === "connected" ? () => void disconnect() : () => void connect()}
-              type="button"
-            >
-              {status === "connected" ? "Desconectar" : "Conectar Arduino"}
-            </button>
             <button
               aria-label="Modo oscuro"
               aria-pressed={theme === "dark"}
@@ -122,6 +110,7 @@ export default function App() {
           </div>
         </header>
 
+        <p className="public-demo-banner">Demo pública: cualquiera con acceso a esta página puede controlar los dispositivos.</p>
         {message && <p className="connection-message" role="alert">{message}</p>}
 
         <div className="house-layout">
@@ -147,7 +136,7 @@ export default function App() {
                 recentChange={recentChange}
                 room={selectedRoom}
                 states={states}
-                controlsDisabled={status !== "connected"}
+                controlsDisabled={status !== "online"}
               />
             </div>
           </div>
