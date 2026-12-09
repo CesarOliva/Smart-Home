@@ -7,7 +7,7 @@ import { rooms } from "./data/rooms";
 import { useRemoteControl } from "./hooks/useRemoteControl";
 
 export default function App() {
-  const { message, pendingDevices, sendState, states, status } = useRemoteControl();
+  const { pendingDevices, sendState, states, status } = useRemoteControl();
   const [selectedRoomId, setSelectedRoomId] = useState("vestibulo");
   const [theme, setTheme] = useState<"light" | "dark">(
     () => document.documentElement.dataset.theme === "dark" ? "dark" : "light",
@@ -75,7 +75,7 @@ export default function App() {
 
   return (
     <main className="min-h-screen bg-paper px-4 py-5 text-ink sm:px-7 sm:py-8 lg:px-12 lg:py-10">
-      <div className="home-shell mx-auto max-w-[1120px]">
+      <div className="home-shell mx-auto max-w-280">
         <header className="home-header">
           <div className="home-brand">
             <span aria-hidden="true" className="home-mark"><Icon name="home" className="size-5" /></span>
