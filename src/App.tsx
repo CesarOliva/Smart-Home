@@ -110,9 +110,6 @@ export default function App() {
           </div>
         </header>
 
-        <p className="public-demo-banner">Demo pública: cualquiera con acceso a esta página puede controlar los dispositivos.</p>
-        {message && <p className="connection-message" role="alert">{message}</p>}
-
         <div className="house-layout">
           <aside className="room-navigation">
             <div className="section-heading">

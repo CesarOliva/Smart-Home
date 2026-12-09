@@ -5,4 +5,5 @@ bridge/.env
 dist/
 .vite/
 *.tsbuildinfo
-.impeccable/
+.impeccable/*
+.wrangler/

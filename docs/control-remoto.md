@@ -18,7 +18,9 @@ La aplicación pública usa Supabase para órdenes y estados. El puente corre en
 
    ```powershell
    $tokenBytes = New-Object byte[] 32
-   [Security.Cryptography.RandomNumberGenerator]::Fill($tokenBytes)
+   $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($tokenBytes)
+   $rng.Dispose()
    $bridgeToken = [Convert]::ToBase64String($tokenBytes)
    npx supabase secrets set "BRIDGE_TOKEN=$bridgeToken"
    ```
